@@ -7,6 +7,11 @@ body {
     font-size: 9.5pt;
 }
 
+@page {
+    size: A4;
+    margin: 10mm;
+}
+
 .header {
     display: flex;
     align-items: flex-start;
@@ -49,6 +54,17 @@ body {
 .header-content p {
     margin: 1px 0;
     font-size: 9.5pt;
+}
+
+.profile-summary {
+    border-left: 3px solid #2E75B6;
+    padding-left: 10px;
+    margin: 8px 0;
+}
+
+.profile-summary p,
+.experience > p {
+    margin: 3px 0;
 }
 
 .section-title {
@@ -100,6 +116,11 @@ body {
 .experience {
     margin-bottom: 12px;
     page-break-inside: avoid;
+}
+
+.page-break-before {
+    break-before: page;
+    page-break-before: always;
 }
 
 .experience-header {
@@ -239,8 +260,10 @@ body {
 
 @media print {
     body {
-        font-size: 9pt;
-        padding: 8px;
+        max-width: none;
+        font-size: 8.5pt;
+        line-height: 1.15;
+        padding: 0;
     }
     
     .language-toggle {
@@ -248,29 +271,50 @@ body {
     }
     
     .header {
-        margin-bottom: 10px;
-        padding-bottom: 10px;
+        margin-bottom: 6px;
+        padding-bottom: 6px;
     }
     
     .section-title {
-        margin: 10px 0 6px 0;
+        margin: 7px 0 4px 0;
     }
     
     .experience {
-        margin-bottom: 10px;
+        margin-bottom: 7px;
     }
     
     .header-photo {
-        width: 120px;
-        height: 120px;
-        border: 3px solid #000;
+        width: 76px;
+        height: 76px;
+        border: 2px solid #000;
     }
     
     .header-content h1 {
-        font-size: 18pt;
+        font-size: 17pt;
     }
     
     .header-content h2 {
-        font-size: 11pt;
+        font-size: 10pt;
+    }
+
+    .experience li {
+        margin: 1px 0;
+        line-height: 1.15;
+    }
+
+    .experience ul {
+        margin: 2px 0;
+    }
+
+    .competences-section {
+        margin-bottom: 5px;
+    }
+
+    .competences-section p {
+        margin: 2px 0;
+    }
+
+    .references {
+        margin-top: 4px;
     }
 }
